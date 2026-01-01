@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>لعبة سرعة الطباعة | المعهد العربي المتخصص العالي للتدريب</title>
+
+<style>
+body{
+    font-family: Tahoma, Arial;
+    background: linear-gradient(to right,#141e30,#243b55);
+    color: #fff;
+    margin: 0;
+}
+
+header{
+    background:#000000aa;
+    padding:20px;
+    text-align:center;
+}
+
+.container{
+    max-width:800px;
+    margin:auto;
+    padding:30px;
+    text-align:center;
+}
+
+.word{
+    font-size:36px;
+    margin:30px 0;
+    background:#ffffff22;
+    padding:15px;
+    border-radius:10px;
+}
+
+input{
+    width:80%;
+    padding:12px;
+    font-size:20px;
+    text-align:center;
+}
+
+.stats{
+    margin-top:20px;
+    font-size:18px;
+}
+
+button{
+    margin-top:20px;
+    padding:10px 25px;
+    font-size:18px;
+    background:#ff9800;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#ffc107;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🚀 لعبة سرعة الطباعة</h1>
+    <p>المعهد العربي المتخصص العالي للتدريب</p>
+</header>
+
+<div class="container">
+
+<div class="word" id="word">---</div>
+
+<input id="input" placeholder="ابدأ الكتابة هنا..." oninput="checkWord()">
+
+<div class="stats">
+    ⏱️ الوقت: <span id="time">60</span> ثانية  
+    <br>
+    ✅ عدد الكلمات الصحيحة: <span id="score">0</span>
+</div>
+
+<button onclick="startGame()">ابدأ اللعبة</button>
+
+</div>
+
+<script>
+const words = ["برمجة","حاسب","أمن","شبكات","ذكاء","بيانات","نظام","تدريب","جامعة"];
+let currentWord="";
+let score=0;
+let time=60;
+let timer;
+
+function startGame(){
+    score=0;
+    time=60;
+    document.getElementById("score").innerText=score;
+    document.getElementById("time").innerText=time;
+    nextWord();
+
+    clearInterval(timer);
+    timer=setInterval(()=>{
+        time--;
+        document.getElementById("time").innerText=time;
+        if(time===0){
+            clearInterval(timer);
+            alert("انتهى الوقت!\nنتيجتك: "+score+" كلمة");
+        }
+    },1000);
+}
+
+function nextWord(){
+    currentWord = words[Math.floor(Math.random()*words.length)];
+    document.getElementById("word").innerText=currentWord;
+    document.getElementById("input").value="";
+}
+
+function checkWord(){
+    if(document.getElementById("input").value === currentWord){
+        score++;
+        document.getElementById("score").innerText=score;
+        nextWord();
+    }
+}
+</script>
+
+</body>
+</html>

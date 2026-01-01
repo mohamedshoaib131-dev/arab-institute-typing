@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>المعهد العربي المتخصص العالي للتدريب | ألعاب الطباعة</title>
+
+<style>
+body {
+    font-family: Tahoma, Arial;
+    background: linear-gradient(to left, #0f2027, #203a43, #2c5364);
+    color: #fff;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background: #000000aa;
+    padding: 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+.container {
+    padding: 20px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.games {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 20px;
+}
+
+.game {
+    background: #ffffff15;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.game h3 {
+    margin-bottom: 10px;
+}
+
+button {
+    background: #ff9800;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+button:hover {
+    background: #ffc107;
+}
+
+#gameArea {
+    margin-top: 30px;
+    background: #00000055;
+    padding: 20px;
+    border-radius: 12px;
+    min-height: 200px;
+}
+
+input {
+    width: 80%;
+    padding: 10px;
+    font-size: 18px;
+    margin-top: 10px;
+}
+
+.word {
+    font-size: 30px;
+    margin: 20px 0;
+}
+
+.falling {
+    position: absolute;
+    top: 0;
+    font-size: 24px;
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+    background: #000000aa;
+    margin-top: 40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>المعهد العربي المتخصص العالي للتدريب</h1>
+    <p>منصة الألعاب التعليمية لتدريب الطباعة</p>
+</header>
+
+<div class="container">
+
+<div class="games">
+    <div class="game">
+        <h3>🚀 سرعة الطباعة</h3>
+        <button onclick="location.href='games.html'">ابدأ</button>
+        <a href="games.html">
+            <button>ابدأ</button>
+        </a>
+    </div>
+
+    <div class="game">
+        <h3>🎯 دقة الطباعة</h3>
+        <button onclick="accuracyGame()">ابدأ</button>
+    </div>
+
+    <div class="game">
+        <h3>⏱️ تحدي الوقت</h3>
+        <button onclick="timeChallenge()">ابدأ</button>
+    </div>
+
+    <div class="game">
+        <h3>📚 كلمات عشوائية</h3>
+        <button onclick="randomWords()">ابدأ</button>
+    </div>
+
+    <div class="game">
+        <h3>⬇️ الأحرف المتساقطة</h3>
+        <button onclick="fallingLetters()">ابدأ</button>
+    </div>
+</div>
+
+<div id="gameArea"></div>
+
+</div>
+
+<footer>
+© 2026 – المعهد العربي المتخصص العالي للتدريب
+</footer>
+
+<script>
+const words = ["برمجة","حاسب","أمن","شبكات","ذكاء","تدريب","تعليم","جامعة","بيانات","نظام"];
+let timer;
+
+function typingSpeed(){
+    const word = words[Math.floor(Math.random()*words.length)];
+    document.getElementById("gameArea").innerHTML = `
+        <h2>اكتب الكلمة بأسرع وقت</h2>
+        <div class="word">${word}</div>
+        <input id="input" oninput="checkWord('${word}')">
+    `;
+}
+
+function checkWord(word){
+    if(document.getElementById("input").value === word){
+        alert("🎉 ممتاز! سرعة رائعة");
+        typingSpeed();
+    }
+}
+
+function accuracyGame(){
+    const word = words[Math.floor(Math.random()*words.length)];
+    document.getElementById("gameArea").innerHTML = `
+        <h2>دقة الطباعة</h2>
+        <div class="word">${word}</div>
+        <input id="input" onblur="accuracyCheck('${word}')">

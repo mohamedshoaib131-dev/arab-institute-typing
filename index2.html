@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المعهد العربي المتخصص العالي للتدريب | اختبار سرعة الكتابة</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Tahoma", Arial, sans-serif;
+    direction: rtl;
+    background: #f2f4f7;
+    color: #333;
+}
+
+header {
+    background: #1e88e5;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.container {
+    max-width: 900px;
+    margin: 30px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.test-text {
+    background: #f7f7f7;
+    padding: 20px;
+    border-radius: 6px;
+    font-size: 20px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+    user-select: none;
+}
+
+.test-text span.correct {
+    color: green;
+}
+
+.test-text span.wrong {
+    color: red;
+    text-decoration: underline;
+}
+
+.test-text span.active {
+    border-bottom: 2px solid #1e88e5;
+}
+
+textarea {
+    width: 100%;
+    height: 120px;
+    font-size: 18px;
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    resize: none;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    font-size: 18px;
+    flex-wrap: wrap;
+}
+
+.stat {
+    margin: 8px 0;
+}
+
+button {
+    margin-top: 25px;
+    padding: 12px 30px;
+    font-size: 18px;
+    background: #1e88e5;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1565c0;
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+    font-size: 14px;
+    color: #777;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>المعهد العربي المتخصص العالي للتدريب</h1>
+    <p>اختبار سرعة ودقة الكتابة باللغة العربية</p>
+</header>
+
+<div class="container">
+
+    <div id="text" class="test-text"></div>
+
+    <textarea id="input" placeholder="ابدأ الكتابة هنا..."></textarea>
+
+    <div class="stats">
+        <div class="stat">⏱ الوقت المتبقي: <strong><span id="time">60</span> ثانية</strong></div>
+        <div class="stat">⚡ السرعة: <strong><span id="wpm">0</span> WPM</strong></div>
+        <div class="stat">🎯 الدقة: <strong><span id="accuracy">0</span>%</strong></div>
+        <div class="stat">❌ الأخطاء: <strong><span id="errors">0</span></strong></div>
+    </div>
+
+    <button onclick="restartTest()">إعادة الاختبار</button>
+</div>
+
+<footer>
+    © المعهد العربي المتخصص العالي للتدريب
+</footer>
+
+<script>
+const paragraphs = [
+    "الكتابة السريعة مهارة مهمة تساعد على إنجاز الأعمال بكفاءة وتوفير الوقت والجهد.",
+    "يساعد التدريب المستمر على لوحة المفاتيح في تحسين السرعة والدقة بشكل ملحوظ.",
+    "التكنولوجيا الحديثة تتطلب مهارات كتابية عالية في مختلف مجالات العمل."
+];
+
+const textDisplay = document.getElementById("text");
+const input = document.getElementById("input");
+const timeEl = document.getElementById("time");
+const wpmEl = document.getElementById("wpm");
+const accuracyEl = document.getElementById("accuracy");
+const errorsEl = document.getElementById("errors");
+
+let time = 60;
+let timer;
+let started = false;
+let errors = 0;
+
+function loadText() {
+    textDisplay.innerHTML = "";
+    const text = paragraphs[Math.floor(Math.random() * paragraphs.length)];
+    text.split("").forEach((char, index) => {
+        const span = document.createElement("span");
+        span.innerText = char;
+        if (index === 0) span.classList.add("active");
+        textDisplay.appendChild(span);
+    });
+}
+
+input.addEventListener("input", () => {
+    if (!started) {
+        started = true;
+        timer = setInterval(updateTime, 1000);
+    }
+
+    const chars = textDisplay.querySelectorAll("span");
+    const inputChars = input.value.split("");
+
+    errors = 0;
+
+    chars.forEach((char, index) => {
+        const typedChar = inputChars[index];
+
+        if (typedChar == null) {
+            char.classList.remove("correct", "wrong");
+            if (index === inputChars.length) {
+                char.classList.add("active");
+            } else {
+                char.classList.remove("active");
+            }
+        } else if (typedChar === char.innerText) {
+            char.classList.add("correct");
+            char.classList.remove("wrong", "active");
+        } else {
+            char.classList.add("wrong");
+            char.classList.remove("correct", "active");
+            errors++;
+        }
+    });
+
+    errorsEl.innerText = errors;
+    calculateStats();
+});
+
+function updateTime() {
+    time--;
+    timeEl.innerText = time;
+
+    if (time <= 0) {
+        clearInterval(timer);
+        input.disabled = true;
+    }
+}
+
+function calculateStats() {
+    const words = input.value.trim().split(/\s+/).length;
+    const elapsed = 60 - time;
+    const wpm = elapsed > 0 ? Math.round((words / elapsed) * 60) : 0;
+    wpmEl.innerText = wpm;
+
+    const totalTyped = input.value.length;
+    const accuracy = totalTyped > 0
+        ? Math.round(((totalTyped - errors) / totalTyped) * 100)
+        : 0;
+
+    accuracyEl.innerText = accuracy;
+}
+
+function restartTest() {
+    clearInterval(timer);
+    time = 60;
+    started = false;
+    errors = 0;
+    input.value = "";
+    input.disabled = false;
+    timeEl.innerText = time;
+    wpmEl.innerText = 0;
+    accuracyEl.innerText = 0;
+    errorsEl.innerText = 0;
+    loadText();
+}
+
+loadText();
+</script>
+
+</body>
+</html>

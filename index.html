@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المعهد العربي المتخصص العالي للتدريب</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    direction: rtl;
+    background: #f4f6f8;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background: #0d6dfdd7;
+    color: #fff;
+    padding: 20px;
+    text-align: center;
+}
+
+.container {
+    max-width: 800px;
+    margin: 30px auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.text-box {
+    background: #f1f1f1;
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+textarea {
+    width: 100%;
+    height: 120px;
+    font-size: 18px;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    resize: none;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+    font-size: 18px;
+}
+
+button {
+    margin-top: 20px;
+    background: #0d6efd;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-size: 18px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #084298;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>المعهد العربي المتخصص العالي للتدريب</h1>
+    <p>اختبار سرعة ودقة الكتابة</p>
+</header>
+
+
+<div class="container">
+    <div class="text-box" id="textToType">
+        الكتابة السريعة مهارة أساسية تساعد على زيادة الإنتاجية وتحسين الأداء في العمل والدراسة.
+    </div>
+
+    <textarea id="typingArea" placeholder="ابدأ الكتابة هنا..."></textarea>
+
+    <div class="stats">
+        <div>⏱ الوقت: <span id="time">60</span> ثانية</div>
+        <div>⚡ السرعة: <span id="wpm">0</span> كلمة/دقيقة</div>
+        <div>🎯 الدقة: <span id="accuracy">0</span>%</div>
+    </div>
+
+    <button onclick="restartTest()">إعادة الاختبار</button>
+</div>
+
+<script>
+const text = document.getElementById("textToType").innerText;
+const input = document.getElementById("typingArea");
+const timeDisplay = document.getElementById("time");
+const wpmDisplay = document.getElementById("wpm");
+const accuracyDisplay = document.getElementById("accuracy");
+
+let time = 60;
+let timerStarted = false;
+let timer;
+
+input.addEventListener("input", () => {
+    if (!timerStarted) {
+        timerStarted = true;
+        timer = setInterval(countDown, 1000);
+    }
+    calculateStats();
+});
+
+function countDown() {
+    time--;
+    timeDisplay.innerText = time;
+
+    if (time <= 0) {
+        clearInterval(timer);
+        input.disabled = true;
+    }
+}
+
+function calculateStats() {
+    const typedText = input.value;
+    const wordsTyped = typedText.trim().split(/\s+/).length;
+
+    const correctChars = typedText.split("").filter((char, index) => {
+        return char === text[index];
+    }).length;
+
+    const accuracy = typedText.length === 0
+        ? 0
+        : Math.round((correctChars / typedText.length) * 100);
+
+    const wpm = Math.round((wordsTyped / (60 - time)) * 60) || 0;
+
+    wpmDisplay.innerText = wpm;
+    accuracyDisplay.innerText = accuracy;
+}
+
+function restartTest() {
+    clearInterval(timer);
+    time = 60;
+    timerStarted = false;
+    input.value = "";
+    input.disabled = false;
+    timeDisplay.innerText = time;
+    wpmDisplay.innerText = 0;
+    accuracyDisplay.innerText = 0;
+}
+</script>
+
+</body>
+</html>
